@@ -406,43 +406,366 @@ img {
   font-size: 13px;
 }
 
-<style>
-.slider {
+/*
+=====================================================
+EMPLACEMENT RÉSERVÉ À TON CODE HTML DE DÉFILEMENT
+HORIZONTAL DES IMAGES DES DEUX DERNIÈRES BD.
+
+COLLE TON CODE HTML ICI, À LA PLACE DU BLOC
+.custom-scroll-placeholder.
+
+Ton CSS et ton JavaScript peuvent être ajoutés
+dans ce même fichier index.html.
+
+Pense à isoler les noms de classes de ton code
+pour éviter les conflits avec le reste de la page.
+=====================================================
+*/
+
+/* OFFRES */
+
+.offers-section {
+  background: #101010;
+}
+
+.offer-card {
+  background: linear-gradient(145deg, #202020, #151515);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 28px;
+  margin-bottom: 28px;
   overflow: hidden;
+}
+
+.offer-card.featured {
+  border: 1px solid var(--red);
+  box-shadow: 0 0 35px rgba(215,25,32,.10);
+}
+
+.offer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.offer-number {
+  color: #FF7777;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.offer-top h3 {
+  font-size: 25px;
+  font-weight: 950;
+}
+
+.offer-price {
+  font-size: 29px;
+  font-weight: 950;
   white-space: nowrap;
-  width: 100%;
-  padding: 15px 0;
 }
-.slider-track {
+
+.offer-price small {
+  font-size: 12px;
+  color: #AAA;
+}
+
+.offer-tag {
   display: inline-block;
+  margin-top: 9px;
+  padding: 7px 11px;
+  border-radius: 5px;
+  background: rgba(215,25,32,.16);
+  color: #FF7777;
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
-.slider img {
-  width: 120px;
-  margin: 0 8px;
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 17px;
+}
+
+.product-item {
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(255,255,255,.08);
   border-radius: 10px;
-  display: inline-block;
+  padding: 15px;
+  min-width: 0;
 }
-.top .slider-track {
-  animation: scrollLeft 25s linear infinite;
+
+.product-heading {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  margin-bottom: 14px;
 }
-.bottom .slider-track {
-  animation: scrollRight 25s linear infinite;
+
+.product-cover {
+  width: 76px;
+  aspect-ratio: 4 / 5;
+  flex-shrink: 0;
+  background: #292929;
+  border-radius: 5px;
+  overflow: hidden;
 }
-@keyframes scrollLeft {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+
+.product-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
-@keyframes scrollRight {
-  0% { transform: translateX(-50%); }
-  100% { transform: translateX(0); }
+
+.product-cover .cover-placeholder {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 9px;
+  padding: 5px;
+  color: #AAA;
 }
-@media (max-width: 768px) {
-  .slider img {
-    width: 90px;
+
+.product-name {
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.product-season {
+  font-size: 11px;
+  color: #AAA;
+  margin-top: 6px;
+}
+
+.excerpt-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: #FF7777;
+  font-weight: 900;
+  margin: 14px 0 9px;
+}
+
+.excerpt-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 7px;
+}
+
+.excerpt-image {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 5px;
+  background: #292929;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+.excerpt-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+
+.excerpt-image:hover img {
+  transform: scale(1.06);
+}
+
+.excerpt-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #777;
+  font-size: 10px;
+  text-align: center;
+  padding: 5px;
+}
+
+.offer-benefit {
+  margin-top: 23px;
+  padding: 17px;
+  border-radius: 8px;
+  background: rgba(215,25,32,.09);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.offer-benefit span {
+  color: #FF7777;
+  font-size: 18px;
+  font-weight: 950;
+}
+
+.offer-benefit small {
+  color: #CCC;
+  font-size: 12px;
+}
+
+.offer-action {
+  margin-top: 20px;
+}
+
+.offer-action .btn {
+  width: 100%;
+}
+
+/* TÉMOIGNAGES */
+
+.testimonials {
+  background: #171717;
+}
+
+.testimonial-placeholder {
+  border: 1px dashed rgba(215,25,32,.55);
+  border-radius: 12px;
+  padding: 35px 20px;
+  text-align: center;
+  color: #999;
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+/*
+COLLE ICI LES URL DE TES CAPTURES DE TÉMOIGNAGES
+OU AJOUTE TES CARTES DE TÉMOIGNAGES.
+*/
+
+/* RAPPEL FINAL */
+
+.final-cta {
+  text-align: center;
+  padding: 85px 20px;
+  background:
+    radial-gradient(ellipse at center, rgba(215,25,32,.18), transparent 65%),
+    #101010;
+}
+
+.final-cta h2 {
+  font-size: clamp(28px, 5vw, 43px);
+  font-weight: 950;
+  line-height: 1.15;
+  max-width: 750px;
+  margin: 0 auto 18px;
+}
+
+.final-cta p {
+  color: #AAA;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+footer {
+  padding: 25px 15px;
+  text-align: center;
+  color: #777;
+  font-size: 11px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .section {
+    padding: 65px 0;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 65px 0 55px;
+  }
+
+  .hero-stage {
+    height: 285px;
+    margin-top: 25px;
+  }
+
+  .hero-cover {
+    width: 145px;
+    height: 205px;
+    top: 38px;
+  }
+
+  .hero-cover.pos-1 {
+    transform: translateX(8%) translateZ(-70px) rotateY(-19deg) scale(.72);
+  }
+
+  .hero-cover.pos-2 {
+    transform: translateX(-108%) translateZ(-70px) rotateY(19deg) scale(.72);
+  }
+
+  .hero-cover.pos-3 {
+    transform: translateX(40%) translateZ(-160px) rotateY(-27deg) scale(.52);
+    opacity: .25;
+  }
+
+  .hero-cover.pos-4 {
+    transform: translateX(-140%) translateZ(-160px) rotateY(27deg) scale(.52);
+    opacity: .25;
+  }
+
+  .hero-current-title {
+    font-size: 15px;
+    padding: 0 12px;
+  }
+
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .offer-card {
+    padding: 19px;
+  }
+
+  .offer-top h3 {
+    font-size: 20px;
+  }
+
+  .offer-price {
+    font-size: 25px;
+  }
+
+  .product-cover {
+    width: 70px;
+  }
+
+  .excerpt-gallery {
+    grid-template-columns: repeat(3, minmax(0,1fr));
+  }
+
+  .offer-benefit {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
   }
 }
 </style>
-
+</head>
 
 <body>
 

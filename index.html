@@ -406,21 +406,96 @@ img {
   font-size: 13px;
 }
 
-/*
-=====================================================
-EMPLACEMENT RÉSERVÉ À TON CODE HTML DE DÉFILEMENT
-HORIZONTAL DES IMAGES DES DEUX DERNIÈRES BD.
+<style>
+.slider {
+  overflow: hidden;
+  white-space: nowrap;
+  width: 100%;
+  padding: 15px 0;
+}
+.slider-track {
+  display: inline-block;
+}
+.slider img {
+  width: 120px;
+  margin: 0 8px;
+  border-radius: 10px;
+  display: inline-block;
+}
+.top .slider-track {
+  animation: scrollLeft 25s linear infinite;
+}
+.bottom .slider-track {
+  animation: scrollRight 25s linear infinite;
+}
+@keyframes scrollLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes scrollRight {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+@media (max-width: 768px) {
+  .slider img {
+    width: 90px;
+  }
+}
+</style>
 
-COLLE TON CODE HTML ICI, À LA PLACE DU BLOC
-.custom-scroll-placeholder.
+<!-- HAUT -->
+<div class="slider top">
+  <div class="slider-track">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01e2dbb7372.00477509_0_133.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01e4d9a5409.27646185_1_661.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01e64707440.06135612_2_646.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01e812868a5.83543789_5_80.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01e97888a92.02872509_17_717.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01e2dbb7372.00477509_0_133.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01e4d9a5409.27646185_1_661.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01e64707440.06135612_2_646.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01e812868a5.83543789_5_80.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01e97888a92.02872509_17_717.jpg.jpeg">
+    <!-- DUPLICATION -->
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01e2dbb7372.00477509_0_133.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01e4d9a5409.27646185_1_661.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01e64707440.06135612_2_646.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01e812868a5.83543789_5_80.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01e97888a92.02872509_17_717.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01e2dbb7372.00477509_0_133.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01e4d9a5409.27646185_1_661.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01e64707440.06135612_2_646.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01e812868a5.83543789_5_80.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01e97888a92.02872509_17_717.jpg.jpeg">
+  </div>
+</div>
 
-Ton CSS et ton JavaScript peuvent être ajoutés
-dans ce même fichier index.html.
-
-Pense à isoler les noms de classes de ton code
-pour éviter les conflits avec le reste de la page.
-=====================================================
-*/
+<!-- BAS -->
+<div class="slider bottom">
+  <div class="slider-track">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01f1e49d5a8.56682168_29_488.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01f50b50599.81003495_30_920.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01f6c5d1118.59405130_57_783.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01f8da3c596.38070851_58_878.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01fa8e9c947.80716613_73_344.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01f1e49d5a8.56682168_29_488.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01f50b50599.81003495_30_920.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01f6c5d1118.59405130_57_783.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01f8da3c596.38070851_58_878.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01fa8e9c947.80716613_73_344.jpg.jpeg">
+    <!-- DUPLICATION -->
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01f1e49d5a8.56682168_29_488.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01f50b50599.81003495_30_920.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01f6c5d1118.59405130_57_783.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01f8da3c596.38070851_58_878.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01fa8e9c947.80716613_73_344.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01f1e49d5a8.56682168_29_488.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01f50b50599.81003495_30_920.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01f6c5d1118.59405130_57_783.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01f8da3c596.38070851_58_878.jpg.jpeg">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01fa8e9c947.80716613_73_344.jpg.jpeg">
+  </div>
+</div>
 
 /* OFFRES */
 

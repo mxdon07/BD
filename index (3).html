@@ -1,0 +1,1525 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>Découvre nos bandes dessinées</title>
+
+<style>
+:root {
+  --red: #D71920;
+  --red-dark: #A80F17;
+  --black: #101010;
+  --black-soft: #191919;
+  --white: #FFFFFF;
+  --grey: #A9A9A9;
+  --border: rgba(255,255,255,.12);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 25px;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, a {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.container {
+  width: min(1120px, 92%);
+  margin: auto;
+}
+
+.section {
+  padding: 85px 0;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.section-heading .eyebrow {
+  color: var(--red);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 13px;
+}
+
+.section-heading h2 {
+  font-size: clamp(27px, 5vw, 43px);
+  line-height: 1.12;
+  font-weight: 900;
+}
+
+.section-heading p {
+  color: var(--grey);
+  max-width: 620px;
+  margin: 14px auto 0;
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+/* BOUTONS */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 15px 24px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--red);
+  color: var(--white);
+  text-decoration: none;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: .7px;
+  cursor: pointer;
+  transition: background .25s ease, transform .25s ease;
+}
+
+.btn:hover {
+  background: var(--red-dark);
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  background: var(--red-dark);
+  transform: scale(.98);
+}
+
+.btn svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.35);
+}
+
+.btn-outline:hover {
+  background: rgba(255,255,255,.08);
+}
+
+/* VÉRIFICATION DE L'ÂGE */
+
+.age-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #090909;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+}
+
+.age-box {
+  width: min(460px, 100%);
+  text-align: center;
+  padding: 38px 25px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 15px;
+  background: #151515;
+}
+
+.age-symbol {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 24px;
+  border: 2px solid var(--red);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--red);
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.age-box h1 {
+  font-size: 26px;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+.age-box p {
+  color: var(--grey);
+  line-height: 1.7;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.age-actions {
+  display: grid;
+  gap: 12px;
+}
+
+.age-actions button {
+  width: 100%;
+}
+
+.age-error {
+  display: none;
+  margin-top: 18px;
+  color: #FF7777;
+  font-size: 14px;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 760px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 75px 0 65px;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(215,25,32,.19), transparent 48%),
+    linear-gradient(180deg, #151515 0%, #101010 100%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  background: rgba(215,25,32,.10);
+  filter: blur(100px);
+  left: 50%;
+  top: 15%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  width: 100%;
+}
+
+.hero-label {
+  color: #FF7777;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 6vw, 64px);
+  font-weight: 950;
+  line-height: 1.04;
+  max-width: 850px;
+  margin: 18px auto;
+  text-transform: uppercase;
+}
+
+.hero h1 span {
+  color: var(--red);
+}
+
+.hero-description {
+  color: #C5C5C5;
+  max-width: 620px;
+  margin: 0 auto;
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.hero-stage {
+  position: relative;
+  width: min(660px, 100%);
+  height: 350px;
+  margin: 30px auto 22px;
+  perspective: 1100px;
+}
+
+.hero-cover {
+  position: absolute;
+  width: 190px;
+  height: 265px;
+  left: 50%;
+  top: 42px;
+  transform: translateX(-50%);
+  border-radius: 9px;
+  overflow: hidden;
+  background: #242424;
+  border: 1px solid rgba(255,255,255,.15);
+  box-shadow: 0 20px 55px rgba(0,0,0,.65);
+  transition:
+    transform .85s cubic-bezier(.2,.8,.2,1),
+    opacity .7s ease,
+    filter .7s ease;
+}
+
+.hero-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.hero-cover .cover-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  text-align: center;
+  color: #DDD;
+  font-size: 13px;
+  line-height: 1.5;
+  background: linear-gradient(145deg, #292929, #111);
+}
+
+.hero-cover.pos-0 {
+  transform: translateX(-50%) translateZ(100px) scale(1);
+  opacity: 1;
+  z-index: 5;
+  filter: none;
+}
+
+.hero-cover.pos-1 {
+  transform: translateX(20%) translateZ(-70px) rotateY(-19deg) scale(.78);
+  opacity: .75;
+  z-index: 4;
+  filter: brightness(.65);
+}
+
+.hero-cover.pos-2 {
+  transform: translateX(-120%) translateZ(-70px) rotateY(19deg) scale(.78);
+  opacity: .75;
+  z-index: 4;
+  filter: brightness(.65);
+}
+
+.hero-cover.pos-3 {
+  transform: translateX(85%) translateZ(-160px) rotateY(-27deg) scale(.58);
+  opacity: .38;
+  z-index: 2;
+  filter: brightness(.45) blur(1px);
+}
+
+.hero-cover.pos-4 {
+  transform: translateX(-185%) translateZ(-160px) rotateY(27deg) scale(.58);
+  opacity: .38;
+  z-index: 2;
+  filter: brightness(.45) blur(1px);
+}
+
+.hero-current-title {
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  min-height: 26px;
+  margin: 8px 0 20px;
+  transition: opacity .3s ease;
+}
+
+.hero-dots {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin: 0 0 25px;
+}
+
+.hero-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 20px;
+  background: #555;
+  transition: .3s ease;
+}
+
+.hero-dot.active {
+  width: 25px;
+  background: var(--red);
+}
+
+/* SECTION PERSONNALISÉE POUR LE DÉFILEMENT */
+
+.custom-scroll-section {
+  padding: 35px 0;
+  background: #171717;
+  overflow: hidden;
+}
+
+.custom-scroll-title {
+  text-align: center;
+  margin-bottom: 22px;
+  padding: 0 15px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #EEE;
+}
+
+.slider-heading {
+  text-align: center;
+  padding: 12px 0 3px;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.custom-scroll-placeholder {
+  width: min(1120px, 92%);
+  min-height: 130px;
+  margin: auto;
+  border: 1px dashed rgba(215,25,32,.65);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  padding: 25px;
+  text-align: center;
+  color: #888;
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+/*
+=====================================================
+EMPLACEMENT RÉSERVÉ À TON CODE HTML DE DÉFILEMENT
+HORIZONTAL DES IMAGES DES DEUX DERNIÈRES BD.
+
+COLLE TON CODE HTML ICI, À LA PLACE DU BLOC
+.custom-scroll-placeholder.
+
+Ton CSS et ton JavaScript peuvent être ajoutés
+dans ce même fichier index.html.
+
+Pense à isoler les noms de classes de ton code
+pour éviter les conflits avec le reste de la page.
+=====================================================
+*/
+
+/* OFFRES */
+
+.offers-section {
+  background: #101010;
+}
+
+.offer-card {
+  background: linear-gradient(145deg, #202020, #151515);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 28px;
+  margin-bottom: 28px;
+  overflow: hidden;
+}
+
+.offer-card.featured {
+  border: 2px solid var(--red);
+}
+
+.offer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.offer-number {
+  color: #FF7777;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.offer-top h3 {
+  font-size: 25px;
+  font-weight: 950;
+}
+
+.offer-price {
+  font-size: 29px;
+  font-weight: 950;
+  white-space: nowrap;
+}
+
+.offer-price small {
+  font-size: 12px;
+  color: #AAA;
+}
+
+.offer-tag {
+  display: inline-block;
+  margin-top: 9px;
+  padding: 7px 11px;
+  border-radius: 5px;
+  background: rgba(215,25,32,.16);
+  color: #FF7777;
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 17px;
+}
+
+.product-item {
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 10px;
+  padding: 15px;
+  min-width: 0;
+}
+
+.product-heading {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.product-cover {
+  width: 76px;
+  aspect-ratio: 4 / 5;
+  flex-shrink: 0;
+  background: #292929;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.product-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.product-cover .cover-placeholder {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 9px;
+  padding: 5px;
+  color: #AAA;
+}
+
+.product-name {
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.product-season {
+  font-size: 11px;
+  color: #AAA;
+  margin-top: 6px;
+}
+
+.excerpt-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: #FF7777;
+  font-weight: 900;
+  margin: 14px 0 9px;
+}
+
+.excerpt-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 7px;
+}
+
+.excerpt-image {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 5px;
+  background: #292929;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+.excerpt-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+
+.excerpt-image:hover img {
+  transform: scale(1.06);
+}
+
+.excerpt-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #777;
+  font-size: 10px;
+  text-align: center;
+  padding: 5px;
+}
+
+.offer-benefit {
+  margin-top: 23px;
+  padding: 17px;
+  border-radius: 8px;
+  background: rgba(215,25,32,.09);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.offer-benefit span {
+  color: #FF7777;
+  font-size: 18px;
+  font-weight: 950;
+}
+
+.offer-benefit small {
+  color: #CCC;
+  font-size: 12px;
+}
+
+.offer-action {
+  margin-top: 20px;
+}
+
+.offer-action .btn {
+  width: 100%;
+}
+
+/* APERÇU VIDÉO */
+.video-preview-section {
+  background: #101010;
+  padding: 55px 0;
+}
+.video-preview-card {
+  width: min(760px, 92%);
+  margin: auto;
+  text-align: center;
+}
+.video-preview-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #202020;
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+}
+.video-preview-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.video-play-link {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--red);
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: .8px;
+  cursor: pointer;
+}
+.video-play-link:hover,
+.video-play-link:active {
+  background: var(--red);
+  transform: translate(-50%, -50%);
+}
+.video-preview-note {
+  color: #999;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+/* TÉMOIGNAGES */
+
+.testimonials {
+  background: #171717;
+}
+
+.testimonial-placeholder {
+  border: 1px dashed rgba(215,25,32,.55);
+  border-radius: 12px;
+  padding: 35px 20px;
+  text-align: center;
+  color: #999;
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+/*
+COLLE ICI LES URL DE TES CAPTURES DE TÉMOIGNAGES
+OU AJOUTE TES CARTES DE TÉMOIGNAGES.
+*/
+
+/* RAPPEL FINAL */
+
+.final-cta {
+  text-align: center;
+  padding: 85px 20px;
+  background:
+    radial-gradient(ellipse at center, rgba(215,25,32,.18), transparent 65%),
+    #101010;
+}
+
+.final-cta h2 {
+  font-size: clamp(28px, 5vw, 43px);
+  font-weight: 950;
+  line-height: 1.15;
+  max-width: 750px;
+  margin: 0 auto 18px;
+}
+
+.final-cta p {
+  color: #AAA;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+footer {
+  padding: 25px 15px;
+  text-align: center;
+  color: #777;
+  font-size: 11px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .section {
+    padding: 65px 0;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 65px 0 55px;
+  }
+
+  .hero-stage {
+    height: 285px;
+    margin-top: 25px;
+  }
+
+  .hero-cover {
+    width: 145px;
+    height: 205px;
+    top: 38px;
+  }
+
+  .hero-cover.pos-1 {
+    transform: translateX(8%) translateZ(-70px) rotateY(-19deg) scale(.72);
+  }
+
+  .hero-cover.pos-2 {
+    transform: translateX(-108%) translateZ(-70px) rotateY(19deg) scale(.72);
+  }
+
+  .hero-cover.pos-3 {
+    transform: translateX(40%) translateZ(-160px) rotateY(-27deg) scale(.52);
+    opacity: .25;
+  }
+
+  .hero-cover.pos-4 {
+    transform: translateX(-140%) translateZ(-160px) rotateY(27deg) scale(.52);
+    opacity: .25;
+  }
+
+  .hero-current-title {
+    font-size: 15px;
+    padding: 0 12px;
+  }
+
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .offer-card {
+    padding: 19px;
+  }
+
+  .offer-top h3 {
+    font-size: 20px;
+  }
+
+  .offer-price {
+    font-size: 25px;
+  }
+
+  .product-cover {
+    width: 70px;
+  }
+
+  .excerpt-gallery {
+    grid-template-columns: repeat(3, minmax(0,1fr));
+  }
+
+  .offer-benefit {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 700px) {
+  .video-preview-section { padding: 45px 0; }
+  .video-play-link { padding: 12px 17px; font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+  
+/* ==========================================
+   DÉFILEMENT HORIZONTAL DES DEUX DERNIÈRES BD
+   CSS ISOLÉ POUR NE PAS TOUCHER AUX AUTRES SECTIONS
+========================================== */
+
+.custom-scroll-section .slider {
+  overflow: hidden;
+  white-space: nowrap;
+  width: 100%;
+  padding: 15px 0;
+  position: relative;
+}
+
+.custom-scroll-section .slider-track {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+}
+
+.custom-scroll-section .slider img {
+  width: 120px;
+  height: 155px;
+  margin: 0 8px;
+  border-radius: 10px;
+  display: block;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.custom-scroll-section .top .slider-track {
+  animation: bdScrollLeft 25s linear infinite;
+}
+
+.custom-scroll-section .bottom .slider-track {
+  animation: bdScrollRight 25s linear infinite;
+}
+
+@keyframes bdScrollLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes bdScrollRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .custom-scroll-section .slider img {
+    width: 90px;
+    height: 120px;
+    margin: 0 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-scroll-section .slider-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- VÉRIFICATION DE L'ÂGE -->
+
+<div class="age-gate" id="ageGate">
+  <div class="age-box">
+    <div class="age-symbol">18+</div>
+    <h1>ACCÈS RÉSERVÉ AUX ADULTES</h1>
+    <p>
+      Ce tunnel présente des bandes dessinées et des contenus
+      réservés exclusivement aux personnes âgées de 18 ans ou plus.
+      Confirme ton âge pour continuer.
+    </p>
+
+    <div class="age-actions">
+      <button class="btn" id="ageYes">
+        OUI, J'AI 18 ANS OU PLUS
+      </button>
+
+      <button class="btn btn-outline" id="ageNo">
+        NON, JE N'AI PAS 18 ANS
+      </button>
+    </div>
+
+    <div class="age-error" id="ageError">
+      L'accès à ce contenu est réservé aux adultes.
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+
+<header class="hero">
+  <div class="container hero-content">
+
+    <div class="hero-label">UNIVERS DE LECTURE POUR ADULTES</div>
+
+    <h1>
+      CINQ UNIVERS.<br>
+      <span>DES HISTOIRES À DÉCOUVRIR.</span>
+    </h1>
+
+    <p class="hero-description">
+      Découvre nos cinq bandes dessinées et choisis le pack
+      qui correspond à ton envie de lecture.
+      Des vidéos offertes accompagnent chaque offre.
+    </p>
+
+    <div class="hero-stage" id="heroStage">
+      <!-- Les cinq couvertures sont créées automatiquement -->
+    </div>
+
+    <div class="hero-current-title" id="heroCurrentTitle">
+      LES CAPRICES DE RACHELLE
+    </div>
+
+    <div class="hero-dots" id="heroDots"></div>
+
+    <a href="#offres" class="btn">
+      DÉCOUVRIR LES OFFRES
+
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M3 12H20M13 5L20 12L13 19"
+          stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+
+  </div>
+</header>
+
+<!-- DÉFILEMENT HORIZONTAL DES DEUX DERNIÈRES BD -->
+<section class="custom-scroll-section">
+  <div class="custom-scroll-title">DÉCOUVRE AUSSI NOS DEUX AUTRES UNIVERS</div>
+
+  <div class="slider-heading">ENSEMBLE AU VIP</div>
+  <div class="slider top">
+    <div class="slider-track">
+      <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01e2dbb7372.00477509_0_133.jpg.jpeg" alt="Ensemble au VIP extrait 1">
+      <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01e4d9a5409.27646185_1_661.jpg.jpeg" alt="Ensemble au VIP extrait 2">
+      <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01e64707440.06135612_2_646.jpg.jpeg" alt="Ensemble au VIP extrait 3">
+      <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01e812868a5.83543789_5_80.jpg.jpeg" alt="Ensemble au VIP extrait 4">
+      <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01e97888a92.02872509_17_717.jpg.jpeg" alt="Ensemble au VIP extrait 5">
+      <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01e2dbb7372.00477509_0_133.jpg.jpeg" alt="" aria-hidden="true">
+      <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01e4d9a5409.27646185_1_661.jpg.jpeg" alt="" aria-hidden="true">
+      <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01e64707440.06135612_2_646.jpg.jpeg" alt="" aria-hidden="true">
+      <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01e812868a5.83543789_5_80.jpg.jpeg" alt="" aria-hidden="true">
+      <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01e97888a92.02872509_17_717.jpg.jpeg" alt="" aria-hidden="true">
+    </div>
+  </div>
+
+  <div class="slider-heading">SATISFACTION DES BESOINS</div>
+  <div class="slider bottom">
+    <div class="slider-track">
+      <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01f1e49d5a8.56682168_29_488.jpg.jpeg" alt="Satisfaction des besoins extrait 1">
+      <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01f50b50599.81003495_30_920.jpg.jpeg" alt="Satisfaction des besoins extrait 2">
+      <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01f6c5d1118.59405130_57_783.jpg.jpeg" alt="Satisfaction des besoins extrait 3">
+      <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01f8da3c596.38070851_58_878.jpg.jpeg" alt="Satisfaction des besoins extrait 4">
+      <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01fa8e9c947.80716613_73_344.jpg.jpeg" alt="Satisfaction des besoins extrait 5">
+      <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01f1e49d5a8.56682168_29_488.jpg.jpeg" alt="" aria-hidden="true">
+      <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01f50b50599.81003495_30_920.jpg.jpeg" alt="" aria-hidden="true">
+      <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01f6c5d1118.59405130_57_783.jpg.jpeg" alt="" aria-hidden="true">
+      <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01f8da3c596.38070851_58_878.jpg.jpeg" alt="" aria-hidden="true">
+      <img src="https://d1yei2z3i6k35z.cloudfront.net/11250067/69e01fa8e9c947.80716613_73_344.jpg.jpeg" alt="" aria-hidden="true">
+    </div>
+  </div>
+</section>
+
+<!-- OFFRES -->
+
+<section class="section offers-section" id="offres">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">CHOISIS TON PACK</div>
+      <h2>QUELLE OFFRE TE CORRESPOND ?</h2>
+      <p>
+        Chaque pack te donne accès à plusieurs bandes dessinées
+        et à un nombre de vidéos offertes selon ton choix.
+      </p>
+    </div>
+
+    <div id="offersContainer"></div>
+
+  </div>
+</section>
+
+<!-- APERÇU VIDÉO : REMPLACE LES DEUX URL DANS LA CONFIGURATION JAVASCRIPT -->
+<section class="video-preview-section" id="apercu-video">
+  <div class="section-heading container">
+    <div class="eyebrow">APERÇU</div>
+    <h2>UN AVANT-GOÛT EN VIDÉO</h2>
+    <p>Regarde un court aperçu avant de choisir ton pack.</p>
+  </div>
+  <div class="video-preview-card">
+    <div class="video-preview-frame" id="videoPreviewFrame">
+      <div class="excerpt-placeholder">AJOUTE L'IMAGE D'APERÇU DANS LA CONFIGURATION</div>
+      <a class="video-play-link" id="videoPlayLink" href="#" target="_blank" rel="noopener">PLAY NOW</a>
+    </div>
+    <p class="video-preview-note">Aperçu de présentation. Le bouton ouvre le lien de la vidéo.</p>
+  </div>
+</section>
+
+<!-- TÉMOIGNAGES -->
+
+<section class="section testimonials" id="temoignages">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">ILS ONT DÉJÀ DÉCOUVERT NOS CONTENUS</div>
+      <h2>LES RETOURS DE NOS CLIENTS</h2>
+      <p>
+        Découvre les témoignages de personnes ayant déjà
+        effectué leur achat.
+      </p>
+    </div>
+
+    <div class="testimonial-placeholder">
+      EMPLACEMENT RÉSERVÉ À TES CAPTURES DE TÉMOIGNAGES.
+      <br>
+      Tu pourras ajouter ici les images de tes vrais retours clients.
+    </div>
+
+  </div>
+</section>
+
+<!-- DERNIER APPEL À L'ACTION -->
+
+<section class="final-cta">
+  <h2>PRÊT À DÉCOUVRIR TON PROCHAIN UNIVERS ?</h2>
+  <p>
+    Choisis ton pack et profite des contenus inclus dans ton offre.
+  </p>
+
+  <a href="#offres" class="btn">
+    VOIR LES TROIS OFFRES
+
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M3 12H20M13 5L20 12L13 19"
+        stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+</section>
+
+<footer>
+  <p>Contenus réservés aux personnes âgées de 18 ans ou plus.</p>
+  <p>© <span id="year"></span> Tous droits réservés.</p>
+</footer>
+
+<script>
+
+/* =====================================================
+   1. CONFIGURATION DES CINQ BANDES DESSINÉES
+
+   Remplace les URL par tes propres liens.
+   Chaque BD peut avoir jusqu'à trois images d'extraits.
+===================================================== */
+
+const bandesDessinees = [
+  {
+    nom: "LES CAPRICES DE RACHELLE",
+    saisons: "Saisons 1 à 3",
+    image: "COLLER_URL_COUVERTURE_1",
+    extraits: [
+      "COLLER_URL_EXTRAIT_1A",
+      "COLLER_URL_EXTRAIT_1B",
+      "COLLER_URL_EXTRAIT_1C"
+    ]
+  },
+  {
+    nom: "L'AMOUR FRATERNEL",
+    saisons: "Saisons 1 à 6",
+    image: "COLLER_URL_COUVERTURE_2",
+    extraits: [
+      "COLLER_URL_EXTRAIT_2A",
+      "COLLER_URL_EXTRAIT_2B",
+      "COLLER_URL_EXTRAIT_2C"
+    ]
+  },
+  {
+    nom: "LA FAMILLE SECRÈTE",
+    saisons: "Saisons 1 à 6",
+    image: "COLLER_URL_COUVERTURE_3",
+    extraits: [
+      "COLLER_URL_EXTRAIT_3A",
+      "COLLER_URL_EXTRAIT_3B",
+      "COLLER_URL_EXTRAIT_3C"
+    ]
+  },
+  {
+    nom: "ENSEMBLE AU VIP",
+    saisons: "Saisons 1 à 7",
+    image: "COLLER_URL_COUVERTURE_4",
+    extraits: [
+      "COLLER_URL_EXTRAIT_4A",
+      "COLLER_URL_EXTRAIT_4B",
+      "COLLER_URL_EXTRAIT_4C"
+    ]
+  },
+  {
+    nom: "SATISFACTION DES BESOINS",
+    saisons: "Saisons 1 à 12",
+    image: "COLLER_URL_COUVERTURE_5",
+    extraits: [
+      "COLLER_URL_EXTRAIT_5A",
+      "COLLER_URL_EXTRAIT_5B",
+      "COLLER_URL_EXTRAIT_5C"
+    ]
+  }
+];
+
+
+/* =====================================================
+   2. CONFIGURATION DES OFFRES ET DES LIENS MAKETOU
+
+   Remplace chaque lien de paiement par ton URL Maketou.
+===================================================== */
+
+const offres = [
+  {
+    nom: "OFFRE 1",
+    titre: "PACK DÉCOUVERTE",
+    prix: "1 500",
+    videos: 25,
+    produits: [0, 1],
+    progression: "Les deux premières BD",
+    paiement: "COLLER_LIEN_MAKETOU_OFFRE_1",
+    tag: "Pour découvrir"
+  },
+  {
+    nom: "OFFRE 2",
+    titre: "PACK ÉVOLUTION",
+    prix: "2 500",
+    videos: 75,
+    produits: [2],
+    progression: "Tout le contenu de l'offre 1 + LA FAMILLE SECRÈTE",
+    paiement: "COLLER_LIEN_MAKETOU_OFFRE_2",
+    tag: "Une BD supplémentaire"
+  },
+  {
+    nom: "OFFRE 3",
+    titre: "PACK COMPLET",
+    prix: "4 000",
+    videos: 150,
+    produits: [3, 4],
+    progression: "Tout le contenu de l'offre 2 + les deux dernières BD",
+    paiement: "COLLER_LIEN_MAKETOU_OFFRE_3",
+    tag: "L'offre la plus complète",
+    recommandee: true
+  }
+];
+
+
+/* CONFIGURATION DE L'APERÇU VIDÉO
+   Remplace ces deux valeurs :
+   - image : URL de l'image/miniature de ta vidéo
+   - lien : URL vers laquelle le bouton PLAY NOW doit diriger
+*/
+const apercuVideo = {
+  image: "COLLER_URL_IMAGE_APERCU_VIDEO",
+  lien: "COLLER_LIEN_VIDEO_APERCU"
+};
+
+/* =====================================================
+   3. FONCTIONS D'AFFICHAGE
+===================================================== */
+
+function imageDisponible(url) {
+  return url &&
+    !url.startsWith("COLLER_") &&
+    url.trim() !== "";
+}
+
+function creerImage(url, alt, classe) {
+  if (imageDisponible(url)) {
+    return `
+      <img
+        src="${url}"
+        alt="${alt}"
+        class="${classe}"
+        loading="lazy"
+      >
+    `;
+  }
+
+  return `
+    <div class="cover-placeholder">
+      URL DE L'IMAGE À AJOUTER
+    </div>
+  `;
+}
+
+
+/* =====================================================
+   4. ANIMATION DU HERO
+===================================================== */
+
+const heroStage = document.getElementById("heroStage");
+const heroTitle = document.getElementById("heroCurrentTitle");
+const heroDots = document.getElementById("heroDots");
+
+let heroIndex = 0;
+let heroTimer;
+
+function creerHero() {
+  bandesDessinees.forEach((bd, index) => {
+    const cover = document.createElement("div");
+    cover.className = "hero-cover";
+
+    if (imageDisponible(bd.image)) {
+      cover.innerHTML = creerImage(
+        bd.image,
+        bd.nom,
+        ""
+      );
+    } else {
+      cover.innerHTML = `
+        <div class="cover-placeholder">
+          ${bd.nom}
+          <br><br>
+          URL DE LA COUVERTURE À AJOUTER
+        </div>
+      `;
+    }
+
+    heroStage.appendChild(cover);
+
+    const dot = document.createElement("div");
+    dot.className = "hero-dot";
+    heroDots.appendChild(dot);
+  });
+
+  actualiserHero();
+}
+
+function actualiserHero() {
+  const covers = document.querySelectorAll(".hero-cover");
+  const dots = document.querySelectorAll(".hero-dot");
+
+  covers.forEach((cover, index) => {
+    const position =
+      (index - heroIndex + bandesDessinees.length)
+      % bandesDessinees.length;
+
+    cover.className = "hero-cover pos-" + position;
+  });
+
+  dots.forEach((dot, index) => {
+    dot.classList.toggle("active", index === heroIndex);
+  });
+
+  heroTitle.style.opacity = "0";
+
+  setTimeout(() => {
+    heroTitle.textContent = bandesDessinees[heroIndex].nom;
+    heroTitle.style.opacity = "1";
+  }, 200);
+}
+
+function demarrerHero() {
+  clearInterval(heroTimer);
+
+  heroTimer = setInterval(() => {
+    heroIndex = (heroIndex + 1) % bandesDessinees.length;
+    actualiserHero();
+  }, 3500);
+}
+
+creerHero();
+demarrerHero();
+
+
+/* =====================================================
+   5. CRÉATION DES OFFRES ET DES EXTRAITS
+===================================================== */
+
+function creerProduit(index) {
+  const bd = bandesDessinees[index];
+
+  const extraitHTML = bd.extraits.map((url, i) => {
+    if (imageDisponible(url)) {
+      return `
+        <div class="excerpt-image">
+          <img
+            src="${url}"
+            alt="Extrait ${i + 1} de ${bd.nom}"
+            loading="lazy"
+          >
+        </div>
+      `;
+    }
+
+    return `
+      <div class="excerpt-image">
+        <div class="excerpt-placeholder">
+          EXTRAIT ${i + 1}
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  return `
+    <article class="product-item">
+
+      <div class="product-heading">
+        <div class="product-cover">
+          ${creerImage(bd.image, bd.nom, "")}
+        </div>
+
+        <div>
+          <div class="product-name">${bd.nom}</div>
+          <div class="product-season">${bd.saisons}</div>
+        </div>
+      </div>
+
+      <div class="excerpt-label">
+        Quelques extraits
+      </div>
+
+      <div class="excerpt-gallery">
+        ${extraitHTML}
+      </div>
+
+    </article>
+  `;
+}
+
+function creerOffre(offre) {
+  const produitsHTML = offre.produits
+    .map(index => creerProduit(index))
+    .join("");
+
+  const featuredClass = offre.recommandee ? "featured" : "";
+
+  const badge = offre.recommandee
+    ? '<div class="offer-tag">OFFRE RECOMMANDÉE</div>'
+    : `<div class="offer-tag">${offre.tag}</div>`;
+
+  return `
+    <article class="offer-card ${featuredClass}">
+
+      <div class="offer-top">
+        <div>
+          <div class="offer-number">${offre.nom}</div>
+          <h3>${offre.titre}</h3>
+          ${badge}
+        </div>
+
+        <div class="offer-price">
+          ${offre.prix}
+          <small>FCFA</small>
+        </div>
+      </div>
+
+      <div class="products-grid">
+        ${produitsHTML}
+      </div>
+
+      <div class="offer-benefit">
+        <div>
+          <span>+ ${offre.videos} VIDÉOS OFFERTES</span>
+          <br>
+          <small>${offre.progression} · ${offre.produits.length === 1 ? "1 nouvelle BD présentée ci-dessus" : offre.produits.length + " BD présentées ci-dessus"}</small>
+        </div>
+      </div>
+
+      <div class="offer-action">
+        <a
+          class="btn bouton-paiement"
+          href="${offre.paiement}"
+          data-payment="${offre.paiement}"
+          target="_blank"
+          rel="noopener"
+        >
+          CHOISIR CETTE OFFRE
+
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 12H20M13 5L20 12L13 19"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+    </article>
+  `;
+}
+
+document.getElementById("offersContainer").innerHTML =
+  offres.map(creerOffre).join("");
+
+/* AFFICHAGE DE L'APERÇU VIDÉO */
+const videoFrame = document.getElementById("videoPreviewFrame");
+const videoPlayLink = document.getElementById("videoPlayLink");
+
+if (imageDisponible(apercuVideo.image)) {
+  const videoPoster = document.createElement("img");
+  videoPoster.src = apercuVideo.image;
+  videoPoster.alt = "Aperçu de la vidéo";
+  videoPoster.loading = "lazy";
+  videoFrame.prepend(videoPoster);
+  const placeholder = videoFrame.querySelector(".excerpt-placeholder");
+  if (placeholder) placeholder.remove();
+}
+
+if (imageDisponible(apercuVideo.lien)) {
+  videoPlayLink.href = apercuVideo.lien;
+} else {
+  videoPlayLink.addEventListener("click", event => {
+    event.preventDefault();
+    alert("Ajoute le lien de ton aperçu vidéo dans la configuration JavaScript.");
+  });
+}
+
+
+/* =====================================================
+   6. PROTECTION DES BOUTONS DE PAIEMENT
+
+   Empêche l'ouverture d'un lien tant que tu n'as
+   pas remplacé le texte provisoire par ton lien.
+===================================================== */
+
+document.querySelectorAll(".bouton-paiement").forEach(bouton => {
+  bouton.addEventListener("click", function(event) {
+    const lien = this.dataset.payment;
+
+    if (!lien || lien.startsWith("COLLER_")) {
+      event.preventDefault();
+      alert("Le lien de paiement de cette offre doit encore être ajouté.");
+    }
+  });
+});
+
+
+/* =====================================================
+   7. VÉRIFICATION DE L'ÂGE
+===================================================== */
+
+const ageGate = document.getElementById("ageGate");
+const ageYes = document.getElementById("ageYes");
+const ageNo = document.getElementById("ageNo");
+const ageError = document.getElementById("ageError");
+
+if (sessionStorage.getItem("ageConfirmed") === "yes") {
+  ageGate.style.display = "none";
+}
+
+ageYes.addEventListener("click", () => {
+  sessionStorage.setItem("ageConfirmed", "yes");
+  ageGate.style.display = "none";
+});
+
+ageNo.addEventListener("click", () => {
+  ageError.style.display = "block";
+  ageYes.style.display = "none";
+  ageNo.textContent = "ACCÈS REFUSÉ";
+  ageNo.disabled = true;
+});
+
+
+/* =====================================================
+   8. ANNÉE AUTOMATIQUE
+===================================================== */
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+</script>
+
+</body>
+</html>

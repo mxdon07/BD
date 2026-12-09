@@ -1,5 +1,8 @@
 
-<!-- Meta Pixel Code -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -20,10 +23,6 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=2178388922765122&ev=PageView&noscript=1"/>
 </noscript>
 <!-- End Meta Pixel Code -->
-
-<!DOCTYPE html>
-<html lang="fr">
-<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101010">
@@ -1270,6 +1269,7 @@ const offres = [
     progression: "Les deux premières BD",
     paiement: "https://bdx-18.mymaketou.shop/products/pack-decouvert-18/checkout",
     tag: "Pour découvrir"
+    bouton: "DÉCOUVRIR CE PACK",
   },
   {
     nom: "OFFRE 2",
@@ -1280,6 +1280,7 @@ const offres = [
     progression: "Tout le contenu de l'offre 1 + LA FAMILLE SECRÈTE",
     paiement: "https://bdx-18.mymaketou.shop/products/pack-decouvert-18-3/checkout",
     tag: "Une BD supplémentaire"
+    bouton: "OBTENIR LE PACK ÉVOLUTION",
   },
   {
     nom: "OFFRE 3",
@@ -1291,6 +1292,7 @@ const offres = [
     paiement: "https://bdx-18.mymaketou.shop/products/pack-decouvert-18-3-1/checkout",
     tag: "L'offre la plus complète",
     recommandee: true
+    bouton: "PROFITER DU PACK COMPLET",
   }
 ];
 
@@ -1309,7 +1311,7 @@ const apercuVideo = {
    Remplace le numéro ci-dessous par ton numéro au format international,
    sans le signe + ni espaces. Exemple : 2250700000000.
 */
-const whatsappSupportNumber = "225XXXXXXXXXX";
+const whatsappSupportNumber = "2250507840872";
 
 function whatsappHelpHTML() {
   const numeroValide = /^\d{10,15}$/.test(whatsappSupportNumber);
@@ -1547,7 +1549,7 @@ function creerOffre(offre) {
           target="_blank"
           rel="noopener"
         >
-          CHOISIR CETTE OFFRE
+          ${offre.bouton}
 
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M3 12H20M13 5L20 12L13 19"
@@ -1660,14 +1662,6 @@ if (imageDisponible(apercuVideo.lien)) {
    pas remplacé le texte provisoire par ton lien.
 ===================================================== */
 
-document.addEventListener("click", event => {
-  const lienWhatsApp = event.target.closest('[data-whatsapp-placeholder="true"]');
-  if (lienWhatsApp) {
-    event.preventDefault();
-    alert("Remplace whatsappSupportNumber par ton vrai numéro WhatsApp dans la configuration JavaScript.");
-  }
-});
-
 document.querySelectorAll(".bouton-paiement").forEach(bouton => {
   bouton.addEventListener("click", function(event) {
     const lien = this.dataset.payment;
@@ -1675,6 +1669,19 @@ document.querySelectorAll(".bouton-paiement").forEach(bouton => {
     if (!lien || lien.startsWith("COLLER_")) {
       event.preventDefault();
       alert("Le lien de paiement de cette offre doit encore être ajouté.");
+      return;
+    }
+
+    // ÉVÉNEMENT META INITIATE CHECKOUT
+    const offre = offres.find(o => o.paiement === lien);
+
+    if (offre && typeof fbq === "function") {
+      fbq('track', 'InitiateCheckout', {
+        content_name: offre.titre,
+        content_type: 'product',
+        value: Number(offre.prix.replace(/\s/g, '')),
+        currency: 'XOF'
+      });
     }
   });
 });
